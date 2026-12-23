@@ -3,165 +3,423 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Pilot Furniture — Katalogi ya Samani</title>
+  <title>PILOT FURNITURE — Tanga &amp; Tanzania</title>
   <style>
     :root {
-      --bg: #0f0e0c;
-      --surface: #1a1814;
-      --card: #221f1a;
-      --gold: #d4af37;p
-      --gold-soft: #b89428;
+      --bg: #0c0b09;
+      --surface: #161411;
+      --card: #1d1a16;
+      --gold: #d4af37;
+      --gold-soft: rgba(212, 175, 55, 0.28);
       --text: #f5f2eb;
-      --muted: #b5aea0;
-      --border: rgba(212, 175, 55, 0.25);
+      --muted: #b9b1a1;
+      --wa: #25d366;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
       line-height: 1.5;
+      padding-bottom: 96px;
     }
-    header {
-      border-bottom: 1px solid var(--border);
-      padding: 20px;
-      text-align: center;
-      background: linear-gradient(180deg, #171511, var(--bg));
+
+    /* Topbar & Logo */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 16px;
+      background: rgba(12, 11, 9, 0.95);
+      border-bottom: 1px solid var(--gold-soft);
+      backdrop-filter: blur(8px);
     }
     .brand {
-      font-size: 1.7rem;
-      letter-spacing: 3px;
-      color: var(--gold);
-      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
     }
-    .subtitle { color: var(--muted); font-size: 0.95rem; margin-top: 4px; }
+    .logo-wrap {
+      position: relative;
+      width: 46px;
+      height: 46px;
+      border-radius: 50%;
+      border: 1.5px solid var(--gold);
+      overflow: hidden;
+      background: #14120f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+    .logo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .logo-fallback {
+      display: none;
+      width: 100%;
+      height: 100%;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      color: var(--gold);
+      font-size: 0.78rem;
+      letter-spacing: 0.5px;
+    }
+    .logo-wrap.no-img img { display: none; }
+    .logo-wrap.no-img .logo-fallback { display: flex; }
+
+    .brand-name {
+      font-weight: 800;
+      letter-spacing: 2px;
+      font-size: 0.98rem;
+      color: var(--gold);
+    }
+    .brand-sub {
+      font-size: 0.72rem;
+      letter-spacing: 2.2px;
+      color: var(--muted);
+    }
+    .menu-btn {
+      background: var(--surface);
+      color: var(--gold);
+      border: 1px solid var(--gold-soft);
+      border-radius: 8px;
+      width: 42px;
+      height: 42px;
+      font-size: 1.25rem;
+      cursor: pointer;
+    }
+
+    .nav-drawer {
+      display: none;
+      flex-direction: column;
+      background: var(--surface);
+      border-bottom: 1px solid var(--gold-soft);
+      padding: 10px 16px;
+      gap: 8px;
+      position: sticky;
+      top: 67px;
+      z-index: 39;
+    }
+    .nav-drawer.open { display: flex; }
+    .nav-drawer a {
+      color: var(--text);
+      text-decoration: none;
+      padding: 6px 0;
+      font-size: 0.95rem;
+    }
+
+    /* Hero */
+    .hero {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 28px 16px 18px;
+    }
+    .eyebrow {
+      color: var(--gold);
+      font-size: 0.78rem;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+    .hero h1 {
+      font-size: clamp(1.3rem, 4.8vw, 2.3rem);
+      line-height: 1.26;
+      font-weight: 800;
+      margin-bottom: 16px;
+    }
+    .hero-cta {
+      display: inline-block;
+      background: var(--gold);
+      color: #111;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 10px 18px;
+      border-radius: 10px;
+    }
+
+    /* Search & Filters */
+    .controls {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 8px 16px 14px;
+    }
+    .search-input {
+      width: 100%;
+      background: var(--surface);
+      color: var(--text);
+      border: 1px solid var(--gold-soft);
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+      outline: none;
+    }
+    .search-input:focus { border-color: var(--gold); }
     .filters {
       display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      justify-content: center;
-      padding: 18px 16px;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 6px;
+      scrollbar-width: thin;
     }
     .filter-btn {
       background: var(--surface);
       color: var(--text);
-      border: 1px solid var(--border);
-      padding: 8px 16px;
+      border: 1px solid var(--gold-soft);
+      padding: 8px 14px;
       border-radius: 999px;
+      font-size: 0.84rem;
+      white-space: nowrap;
       cursor: pointer;
-      font-size: 0.9rem;
     }
-    .filter-btn.active, .filter-btn:hover {
+    .filter-btn.active {
       background: var(--gold);
       color: #111;
       font-weight: 700;
+      border-color: var(--gold);
     }
-    .grid {
-      max-width: 1100px;
-      margin: 0 auto 48px;
-      padding: 0 16px;
+
+    /* Catalog */
+    .catalog {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 6px 16px 24px;
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 18px;
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
+      gap: 16px;
     }
     .card {
       background: var(--card);
-      border: 1px solid var(--border);
+      border: 1px solid var(--gold-soft);
       border-radius: 14px;
-      padding: 18px;
+      overflow: hidden;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 14px;
+    }
+    .card img {
+      width: 100%;
+      height: 210px;
+      object-fit: cover;
+      display: block;
+      background: #24201b;
+    }
+    .card-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      flex: 1;
     }
     .cat {
-      font-size: 0.78rem;
-      text-transform: uppercase;
       color: var(--gold);
-      letter-spacing: 1px;
-    }
-    .title { font-size: 1.15rem; font-weight: 700; }
-    .desc { color: var(--muted); font-size: 0.9rem; }
-    .wa-btn {
-      display: inline-block;
-      text-align: center;
-      text-decoration: none;
-      background: var(--gold);
-      color: #111;
+      font-size: 0.74rem;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
       font-weight: 700;
-      padding: 10px 14px;
-      border-radius: 10px;
     }
-    .wa-btn:hover { background: var(--gold-soft); }
-    footer {
-      border-top: 1px solid var(--border);
+    .title { font-size: 1.08rem; font-weight: 700; }
+    .desc { color: var(--muted); font-size: 0.88rem; flex: 1; }
+    .wa-btn {
+      display: block;
       text-align: center;
-      padding: 20px;
-      color: var(--muted);
-      font-size: 0.85rem;
+      background: var(--wa);
+      color: #fff;
+      text-decoration: none;
+      font-weight: 700;
+      padding: 11px 12px;
+      border-radius: 10px;
+      margin-top: 6px;
+      letter-spacing: 0.5px;
     }
+
+    /* Floating WhatsApp */
+    .wa-float {
+      position: fixed;
+      right: 16px;
+      bottom: 84px;
+      z-index: 45;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: var(--wa);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      font-size: 1.55rem;
+      box-shadow: 0 8px 22px rgba(0, 0, 0, 0.5);
+    }
+
+    /* Bottom Nav */
+    .bottom-nav {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 50;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: #12100d;
+      border-top: 1px solid var(--gold-soft);
+      padding: 8px 6px;
+    }
+    .bottom-nav a {
+      color: var(--text);
+      text-decoration: none;
+      text-align: center;
+      font-size: 0.78rem;
+      padding: 4px 2px;
+    }
+    .bottom-nav span { display: block; font-size: 1.05rem; color: var(--gold); }
   </style>
 </head>
 <body>
-  <header>
-    <div class="brand">PILOT FURNITURE</div>
-    <div class="subtitle">Samani za Mbao Halisi • Tanga &amp; Tanzania</div>
+  <header class="topbar">
+    <a class="brand" href="#top">
+      <div class="logo-wrap" id="logoWrap">
+        <img src="./logo.jpg" alt="Pilot Furniture Logo" onerror="this.parentElement.classList.add('no-img')" />
+        <div class="logo-fallback">PF</div>
+      </div>
+      <div>
+        <div class="brand-name">PILOT</div>
+        <div class="brand-sub">FURNITURE</div>
+      </div>
+    </a>
+    <button class="menu-btn" id="menuBtn" aria-label="Menu">☰</button>
   </header>
 
-  <div class="filters" id="filters">
-    <button class="filter-btn active" data-cat="all">Zote</button>
-    <button class="filter-btn" data-cat="sofa">Sofa</button>
-    <button class="filter-btn" data-cat="beds">Vitanda</button>
-    <button class="filter-btn" data-cat="dining">Meza za Chakula</button>
-    <button class="filter-btn" data-cat="doors">Milango</button>
-  </div>
+  <nav class="nav-drawer" id="navDrawer">
+    <a href="#catalog">Bidhaa Zetu</a>
+    <a href="https://wa.me/255713739177" target="_blank" rel="noopener">WhatsApp (+255 713 739 177)</a>
+  </nav>
 
-  <main class="grid" id="catalog"></main>
+  <section class="hero" id="top">
+    <div class="eyebrow">Pilot Furniture</div>
+    <h1>TV showcase, coffee tables, makabati ya nguo, dining sets, vitanda, viti, milango na makabati ya jiko, kwa hadhi ya kisasa.</h1>
+    <a class="hero-cta" href="#catalog">TAZAMA BIDHAA</a>
+  </section>
 
-  <footer>Pilot Furniture — Uliza bei na oda moja kwa moja kupitia WhatsApp.</footer>
+  <section class="controls" id="catalog">
+    <input class="search-input" id="searchInput" type="search" placeholder="Tafuta bidhaa..." />
+    <div class="filters" id="filters"></div>
+  </section>
+
+  <main class="catalog" id="grid"></main>
+
+  <a class="wa-float" href="https://wa.me/255713739177?text=Habari%20Pilot%20Furniture" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+
+  <nav class="bottom-nav">
+    <a href="#top"><span>⌂</span>Nyumbani</a>
+    <a href="#catalog"><span>▦</span>Bidhaa</a>
+    <a href="javascript:void(0)" id="bottomMenuBtn"><span>☰</span>Menu</a>
+    <a href="https://wa.me/255713739177" target="_blank" rel="noopener"><span>✆</span>WhatsApp</a>
+  </nav>
 
   <script>
-    const WHATSAPP_NUMBER = "255713739177";
+    const WA_PHONE = "255713739177";
 
-    const products = [
-      { name: "Seti ya Sofa ya Kifahari", cat: "sofa", desc: "Muundo imara wa mbao na kitambaa laini cha kisasa." },
-      { name: "Kitanda cha Mbao Ngumu", cat: "beds", desc: "Kimemalizwa kwa ubora wa hali ya juu kwa chumba kikuu." },
-      { name: "Meza ya Chakula (Viti 6)", cat: "dining", desc: "Inafaa kwa familia na mikutano ya nyumbani." },
-      { name: "Mlango wa Mbao wa Kiasili", cat: "doors", desc: "Imetengenezwa kwa vipimo maalum na uimara wa muda mrefu." },
-      { name: "Meza ya Kahawa & TV Showcase", cat: "sofa", desc: "Mpangilio nadhifu wa sebule yako." },
-      { name: "Kabati la Nguo la Kisasa", cat: "beds", desc: "Nafasi pana ya kuhifadhi nguo na vifaa." }
+    const CATEGORIES = [
+      "ZOTE",
+      "Sofa",
+      "Dining",
+      "Vitanda",
+      "Makabati ya Nguo",
+      "Dressing Table",
+      "TV Showcase",
+      "Coffee Table",
+      "Makabati ya Jiko",
+      "Kabati ya Vyombo",
+      "Milango",
+      "Ofisi"
     ];
 
-    const catalogEl = document.getElementById("catalog");
-    const filterBtns = document.querySelectorAll(".filter-btn");
+    const PRODUCTS = [
+      { category: "Sofa", title: "Seti ya Sofa ya Kifahari", desc: "Bidhaa imara ya kifahari, muundo mzuri na umaliziaji wa kitaalamu kutoka Pilot Furniture.", img: "./sofa.jpg" },
+      { category: "Dining", title: "Dining Kubwa ya Mbao X Design", desc: "Bidhaa imara ya kifahari, muundo mzuri na umaliziaji wa kitaalamu kutoka Pilot Furniture.", img: "./dining-table.jpg" },
+      { category: "Vitanda", title: "Kitanda cha Mbao Ngumu", desc: "Bidhaa imara ya kifahari, muundo mzuri na umaliziaji wa kitaalamu kutoka Pilot Furniture.", img: "./bed.jpg" },
+      { category: "Makabati ya Nguo", title: "Kabati la Nguo Buluu", desc: "Bidhaa imara ya kifahari, muundo mzuri na umaliziaji wa kitaalamu kutoka Pilot Furniture.", img: "./wardrobe.jpg" },
+      { category: "Dressing Table", title: "Dressing Table ya Kisasa", desc: "Bidhaa imara ya kifahari, muundo mzuri na umaliziaji wa kitaalamu kutoka Pilot Furniture.", img: "./dressing-table.jpg" },
+      { category: "TV Showcase", title: "TV Showcase ya Kisasa", desc: "Bidhaa imara ya kifahari, muundo mzuri na umaliziaji wa kitaalamu kutoka Pilot Furniture.", img: "./tv-showcase.jpg" },
+      { category: "Coffee Table", title: "Coffee Table ya Sebule", desc: "Bidhaa imara ya kifahari, muundo mzuri na umaliziaji wa kitaalamu kutoka Pilot Furniture.", img: "./coffee-table.jpg" },
+      { category: "Makabati ya Jiko", title: "Makabati ya Jiko", desc: "Bidhaa imara ya kifahari, muundo mzuri na umaliziaji wa kitaalamu kutoka Pilot Furniture.", img: "./kitchen-cabinet.jpg" },
+      { category: "Kabati ya Vyombo", title: "Kabati ya Vyombo", desc: "Bidhaa imara ya kifahari, muundo mzuri na umaliziaji wa kitaalamu kutoka Pilot Furniture.", img: "./dish-cabinet.jpg" },
+      { category: "Milango", title: "Mlango wa Mbao wa Kiasili", desc: "Bidhaa imara ya kifahari, muundo mzuri na umaliziaji wa kitaalamu kutoka Pilot Furniture.", img: "./door.jpg" },
+      { category: "Ofisi", title: "Meza ya Ofisi (Office Desk)", desc: "Bidhaa imara ya kifahari, muundo mzuri na umaliziaji wa kitaalamu kutoka Pilot Furniture.", img: "./office-desk.jpg" }
+    ];
 
-    function render(category = "all") {
-      const items = category === "all" ? products : products.filter(p => p.cat === category);
-      catalogEl.innerHTML = items.map(p => {
-        const msg = encodeURIComponent(`Habari Pilot Furniture, naomba bei na maelezo ya: ${p.name}`);
-        const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`;
+    let activeCat = "ZOTE";
+    let searchTerm = "";
+
+    const filtersEl = document.getElementById("filters");
+    const gridEl = document.getElementById("grid");
+    const drawerEl = document.getElementById("navDrawer");
+
+    function toggleDrawer() {
+      drawerEl.classList.toggle("open");
+    }
+    document.getElementById("menuBtn").onclick = toggleDrawer;
+    document.getElementById("bottomMenuBtn").onclick = toggleDrawer;
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      searchTerm = e.target.value.trim().toLowerCase();
+      renderProducts();
+    });
+
+    function renderFilters() {
+      filtersEl.innerHTML = "";
+      CATEGORIES.forEach((cat) => {
+        const btn = document.createElement("button");
+        btn.className = "filter-btn" + (cat === activeCat ? " active" : "");
+        btn.textContent = cat;
+        btn.onclick = () => {
+          activeCat = cat;
+          renderFilters();
+          renderProducts();
+        };
+        filtersEl.appendChild(btn);
+      });
+    }
+
+    function renderProducts() {
+      const list = PRODUCTS.filter((p) => {
+        const matchCat = activeCat === "ZOTE" || p.category === activeCat;
+        const matchSearch = !searchTerm ||
+          p.title.toLowerCase().includes(searchTerm) ||
+          p.category.toLowerCase().includes(searchTerm);
+        return matchCat && matchSearch;
+      });
+
+      gridEl.innerHTML = list.map((p) => {
+        const msg = encodeURIComponent(`Habari Pilot Furniture, naomba bei ya: ${p.title}`);
+        const waUrl = `https://wa.me/${WA_PHONE}?text=${msg}`;
         return `
           <article class="card">
-            <div>
-              <div class="cat">${p.cat}</div>
-              <h2 class="title">${p.name}</h2>
+            <img src="${p.img}" alt="${p.title}" loading="lazy" />
+            <div class="card-body">
+              <span class="cat">${p.category}</span>
+              <h2 class="title">${p.title}</h2>
               <p class="desc">${p.desc}</p>
+              <a class="wa-btn" href="${waUrl}" target="_blank" rel="noopener">ULIZA BEI WHATSAPP</a>
             </div>
-            <a class="wa-btn" href="${url}" target="_blank" rel="noopener">Uliza Bei WhatsApp</a>
           </article>
         `;
       }).join("");
     }
 
-    filterBtns.forEach(btn => {
-      btn.addEventListener("click", () => {
-        filterBtns.forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        render(btn.dataset.cat);
-      });
-    });
-
-    render();
+    renderFilters();
+    renderProducts();
   </script>
 </body>
 </html>

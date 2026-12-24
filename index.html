@@ -411,3 +411,224 @@
   </nav>
 
   <section class="hero" id="top">
+    <div class="eyebrow">PILOT FURNITURE — TANGA, TANZANIA</div>
+    <h1>PILOT FURNITURE</h1>
+    <p class="hero-desc">
+      TV showcase, coffee tables, makabati ya nguo, dining sets, vitanda, viti, milango na makabati ya jiko, kwa hadhi ya kisasa.
+    </p>
+    <div class="locations" id="locations">
+      <a class="loc-badge" href="https://maps.app.goo.gl/T1jRxa3SU1tVADH89?g_st=aw" target="_blank" rel="noopener">
+        📍 <strong>Showroom:</strong> Sabasaba, Tanga
+      </a>
+      <a class="loc-badge" href="https://maps.app.goo.gl/J7b1TxnZnnecDFAh7?g_st=ac" target="_blank" rel="noopener">
+        🛠️ <strong>Workshop:</strong> Chuda, Tanga
+      </a>
+    </div>
+    <a class="cta-btn" href="#catalog">TAZAMA BIDHAA</a>
+  </section>
+
+  <section class="controls" id="catalog">
+    <input class="search-input" id="searchInput" type="search" placeholder="Tafuta bidhaa..." />
+    <div class="cats" id="catsBar"></div>
+  </section>
+
+  <main class="grid" id="gridEl"></main>
+
+  <footer>
+    <strong>PILOT FURNITURE</strong> ·
+    Showroom: <a href="https://maps.app.goo.gl/T1jRxa3SU1tVADH89?g_st=aw" target="_blank" rel="noopener"><strong>Sabasaba</strong></a> ·
+    Workshop: <a href="https://maps.app.goo.gl/J7b1TxnZnnecDFAh7?g_st=ac" target="_blank" rel="noopener"><strong>Chuda</strong></a> ·
+    WhatsApp: +255 713 739 177
+  </footer>
+
+  <a class="fab-wa" href="https://wa.me/255713739177" target="_blank" rel="noopener" aria-label="WhatsApp">💬</a>
+
+  <nav class="bottom-nav">
+    <a href="#top"><span>🏠</span><span>Nyumbani</span></a>
+    <a href="#catalog"><span>🪑</span><span>Bidhaa</span></a>
+    <button type="button" onclick="toggleDrawer(true)"><span>☰</span><span>Menu</span></button>
+    <a href="https://wa.me/255713739177" target="_blank" rel="noopener"><span>📞</span><span>WhatsApp</span></a>
+  </nav>
+
+  <script>
+    const WA_PHONE = "255713739177";
+    const CATEGORIES = ["ZOTE", "Sofa", "Dining", "Vitanda", "Makabati"];
+
+    function handleLogoError(img) {
+      const candidates = [
+        "./logo.jpg",
+        "./logo.png",
+        "./logo.jpeg",
+        "./logo.webp"
+      ];
+      const step = Number(img.dataset.step || 0);
+      if (step < candidates.length) {
+        img.dataset.step = String(step + 1);
+        img.src = candidates[step];
+      } else {
+        document.getElementById("logoWrap").classList.add("no-img");
+      }
+    }
+
+    const PRODUCTS = [
+      {
+        category: "Sofa",
+        title: "Seti ya Sofa ya Kifahari",
+        desc: "Bidhaa imara ya kifahari, muundo mzuri na umaliziaji wa kitaalamu kutoka Pilot Furniture.",
+        imgs: [
+          "./sofa2.jpg",
+          "./sofa3.jpg",
+          "./sofa4.jpg",
+          "./sofa5.jpg",
+          "./sofa6.jpg",
+          "./sofa7.jpg",
+          "./sofa8.jpg",
+          "./sofa9.jpg",
+          "./sofa10.jpg"
+        ]
+      },
+      {
+        category: "Dining",
+        title: "Meza ya Chakula ya Kisasa",
+        desc: "Meza na viti imara vya mbao kwa ajili ya sebule na chumba cha kulia.",
+        imgs: [
+          "./Dining1.jpg",
+          "./Dining2.jpg",
+          "./Dining3.jpg",
+          "./Dining4.jpg",
+          "./Dining5.jpg",
+          "./Dining6.jpg",
+          "./Dining7.jpg",
+          "./Dining8.jpg",
+          "./Dining9.jpg",
+          "./Dining10.jpg",
+          "./Dining12.jpg",
+          "./Dining13.jpg",
+          "./Dining14.jpg",
+          "./Dining15.jpg",
+          "./Dining16.jpg",
+          "./Dining17.jpg",
+          "./Dining18.jpg",
+          "./Dining19.jpg",
+          "./Dining20.jpg",
+          "./Dining21.jpg",
+          "./Dining22.jpg",
+          "./Dining23.jpg",
+          "./Dining24.jpg"
+        ]
+      },
+      {
+        category: "Vitanda",
+        title: "Kitanda cha Mbao Imara",
+        desc: "Kitanda cha kisasa chenye ubora wa hali ya juu na muundo unaodumu.",
+        imgs: ["./vitanda.jpg"]
+      },
+      {
+        category: "Makabati",
+        title: "TV Showcase ya Kisasa",
+        desc: "Meza na kabati ya TV ya mbao imara kwa muundo wa kisasa.",
+        imgs: [
+          "./showcase1.jpg",
+          "./showcase2.jpg",
+          "./showcase3.jpg",
+          "./showcase4.jpg",
+          "./showcase5.jpg",
+          "./showcase6.jpg",
+          "./showcase8.jpg",
+          "./showcase9.jpg",
+          "./showcase10.jpg"
+        ]
+      }
+    ];
+
+    let activeCat = "ZOTE";
+    let searchTerm = "";
+    const cardImgState = {};
+
+    const gridEl = document.getElementById("gridEl");
+    const catsBar = document.getElementById("catsBar");
+    const searchInput = document.getElementById("searchInput");
+
+    function toggleDrawer(open) {
+      document.getElementById("drawer").classList.toggle("open", open);
+      document.getElementById("drawerBackdrop").classList.toggle("open", open);
+    }
+
+    function renderCats() {
+      catsBar.innerHTML = CATEGORIES.map((c) => `
+        <button type="button" class="cat-btn ${c === activeCat ? "active" : ""}" onclick="setCat('${c}')">${c}</button>
+      `).join("");
+    }
+
+    window.setCat = function(cat) {
+      activeCat = cat;
+      renderCats();
+      renderProducts();
+    };
+
+    function getFilteredProducts() {
+      return PRODUCTS.filter((p) => {
+        const matchCat = activeCat === "ZOTE" || p.category === activeCat;
+        const q = searchTerm.trim().toLowerCase();
+        const matchSearch = !q ||
+          p.title.toLowerCase().includes(q) ||
+          p.category.toLowerCase().includes(q) ||
+          p.desc.toLowerCase().includes(q);
+        return matchCat && matchSearch;
+      });
+    }
+
+    function renderProducts() {
+      const list = getFilteredProducts();
+      gridEl.innerHTML = list.map((p, idx) => {
+        const gallery = p.imgs && p.imgs.length ? p.imgs : ["./logo.jpg"];
+        const activeIdx = cardImgState[p.title] || 0;
+        const currentImg = gallery[activeIdx] || gallery[0];
+        const msg = encodeURIComponent(`Habari Pilot Furniture, naomba bei ya: ${p.title}`);
+        const waUrl = `https://wa.me/${WA_PHONE}?text=${msg}`;
+
+        const thumbs = gallery.length > 1
+          ? `<div class="thumbs">
+              ${gallery.map((src, i) => `
+                <button type="button" class="thumb-btn ${i === activeIdx ? "active" : ""}" onclick="switchCardImg(${idx}, ${i})">
+                  <img src="${src}" alt="${p.title} ${i + 1}" loading="lazy" />
+                </button>
+              `).join("")}
+            </div>`
+          : "";
+
+        return `
+          <article class="card" data-card-idx="${idx}">
+            <img class="card-main-img" src="${currentImg}" alt="${p.title}" loading="lazy" />
+            <div class="card-body">
+              <span class="cat">${p.category}</span>
+              <h2 class="title">${p.title}</h2>
+              <p class="desc">${p.desc}</p>
+              ${thumbs}
+              <a class="wa-btn" href="${waUrl}" target="_blank" rel="noopener">ULIZA BEI WHATSAPP</a>
+            </div>
+          </article>
+        `;
+      }).join("");
+    }
+
+    window.switchCardImg = function(cardIdx, imgIdx) {
+      const list = getFilteredProducts();
+      const p = list[cardIdx];
+      if (!p) return;
+      const gallery = p.imgs && p.imgs.length ? p.imgs : ["./logo.jpg"];
+      if (!gallery[imgIdx]) return;
+      cardImgState[p.title] = imgIdx;
+      renderProducts();
+    };
+
+    searchInput.addEventListener("input", (e) => {
+      searchTerm = e.target.value;
+      renderProducts();
+    });
+
+    renderCats();
+    renderProducts();
+  </script>
+</body>
+</html>

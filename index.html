@@ -47,8 +47,8 @@
     }
     .logo-wrap {
       position: relative;
-      width: 46px;
-      height: 46px;
+      width: 48px;
+      height: 48px;
       border-radius: 50%;
       border: 1.5px solid var(--gold);
       overflow: hidden;
@@ -72,7 +72,7 @@
       justify-content: center;
       font-weight: 800;
       color: var(--gold);
-      font-size: 0.78rem;
+      font-size: 0.82rem;
       letter-spacing: 0.5px;
     }
     .logo-wrap.no-img img { display: none; }
@@ -375,7 +375,12 @@
   <header class="topbar">
     <a class="brand" href="#top">
       <div class="logo-wrap" id="logoWrap">
-        <img src="./logo.jpg" alt="Pilot Furniture Logo" onerror="document.getElementById('logoWrap').classList.add('no-img')" />
+        <img
+          id="logoImg"
+          src="./logo.jpg?v=2"
+          alt="Pilot Furniture Logo"
+          onerror="handleLogoError(this)"
+        />
         <span class="logo-fallback">PF</span>
       </div>
       <div class="brand-text">
@@ -401,7 +406,7 @@
       TV showcase, coffee tables, makabati ya nguo, dining sets, vitanda, viti, milango na makabati ya jiko, kwa hadhi ya kisasa.
     </p>
     <div class="locations" id="locations">
-      <span class="loc-badge"><strong>Showroom (Convent):</strong> Sabasaba, Tanga</span>
+      <span class="loc-badge"><strong>Showroom:</strong> Sabasaba, Tanga</span>
       <span class="loc-badge"><strong>Workshop:</strong> Chuda, Tanga</span>
     </div>
     <a class="cta-btn" href="#catalog">TAZAMA BIDHAA</a>
@@ -431,18 +436,44 @@
     const WA_PHONE = "255713739177";
     const CATEGORIES = ["ZOTE", "Sofa", "Dining", "Vitanda", "Makabati"];
 
+    function handleLogoError(img) {
+      const candidates = [
+        "./logo.jpg",
+        "./logo.png",
+        "./logo.jpeg",
+        "./logo.webp"
+      ];
+      const step = Number(img.dataset.step || 0);
+      if (step < candidates.length) {
+        img.dataset.step = String(step + 1);
+        img.src = candidates[step];
+      } else {
+        document.getElementById("logoWrap").classList.add("no-img");
+      }
+    }
+
     const PRODUCTS = [
       {
         category: "Sofa",
         title: "Seti ya Sofa ya Kifahari",
         desc: "Bidhaa imara ya kifahari, muundo mzuri na umaliziaji wa kitaalamu kutoka Pilot Furniture.",
-        imgs: ["./sofa-1.jpg"]
+        imgs: [
+          "./sofa2.jpg",
+          "./sofa3.jpg",
+          "./sofa4.jpg",
+          "./sofa5.jpg",
+          "./sofa6.jpg",
+          "./sofa7.jpg",
+          "./sofa8.jpg",
+          "./sofa9.jpg",
+          "./sofa10.jpg"
+        ]
       },
       {
         category: "Dining",
         title: "Meza ya Chakula ya Kisasa",
         desc: "Meza na viti imara vya mbao kwa ajili ya sebule na chumba cha kulia.",
-        imgs: ["./diningtable.jpg"]
+        imgs: ["./dining.jpg"]
       },
       {
         category: "Vitanda",
